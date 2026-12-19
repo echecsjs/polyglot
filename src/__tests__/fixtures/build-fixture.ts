@@ -1,11 +1,11 @@
 /**
- * Generates test.bin — a hand-crafted polyglot book fixture.
- *
- * Run with: npx tsx src/__tests__/fixtures/build-fixture.ts
- *
- * Entries are sorted by hash (big-endian unsigned) as required by the format.
- * Each entry is 16 bytes: 8 hash + 2 move + 2 weight + 4 learn.
- */
+Generates test.bin — a hand-crafted polyglot book fixture.
+
+Run with: npx tsx src/__tests__/fixtures/build-fixture.ts
+
+Entries are sorted by hash (big-endian unsigned) as required by the format.
+Each entry is 16 bytes: 8 hash + 2 move + 2 weight + 4 learn.
+*/
 import { writeFileSync } from 'node:fs';
 import nodePath from 'node:path';
 
@@ -30,13 +30,13 @@ function makeEntry(
   weight: number,
   promotion = 0,
 ): Uint8Array {
-  const buf = new ArrayBuffer(16);
-  const view = new DataView(buf);
+  const buffer = new ArrayBuffer(16);
+  const view = new DataView(buffer);
   view.setBigUint64(0, hash, false); // big-endian hash
   view.setUint16(8, encodeMove(from, to, promotion), false); // big-endian move
   view.setUint16(10, weight, false); // big-endian weight
   view.setUint32(12, 0, false); // learn = 0
-  return new Uint8Array(buf);
+  return new Uint8Array(buffer);
 }
 
 // --- Fixture entries ---
