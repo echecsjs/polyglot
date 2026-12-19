@@ -13,9 +13,9 @@ const PROMOTIONS: Record<number, PromotionPieceType> = {
 };
 
 /**
- * Castling moves in polyglot format use king-to-rook encoding.
- * This map translates them to standard king-destination squares.
- */
+Castling moves in polyglot format use king-to-rook encoding.
+This map translates them to standard king-destination squares.
+*/
 const CASTLING: Record<string, Square> = {
   e1a1: 'c1',
   e1h1: 'g1',
@@ -63,15 +63,15 @@ function readHash(view: DataView, offset: number): bigint {
 }
 
 /**
- * Look up all book moves for a position in a polyglot `.bin` file.
- *
- * @param book - Raw `.bin` file contents. Must have a byte length that is a
- *   multiple of 16.
- * @param hash - Polyglot zobrist hash (64-bit bigint).
- * @returns Matching entries sorted by weight descending. Returns `[]` if no
- *   entries match.
- * @throws {RangeError} If `book.byteLength` is not a multiple of 16.
- */
+Look up all book moves for a position in a polyglot `.bin` file.
+
+@param book - Raw `.bin` file contents. Must have a byte length that is a
+  multiple of 16.
+@param hash - Polyglot zobrist hash (64-bit bigint).
+@returns Matching entries sorted by weight descending. Returns `[]` if no
+  entries match.
+@throws {RangeError} If `book.byteLength` is not a multiple of 16.
+*/
 function lookup(book: Uint8Array, hash: bigint): Entry[] {
   if (book.byteLength % ENTRY_SIZE !== 0) {
     throw new RangeError(
@@ -99,7 +99,8 @@ function lookup(book: Uint8Array, hash: bigint): Entry[] {
     if (midHash === hash) {
       found = mid;
       break;
-    } else if (midHash < hash) {
+    }
+    if (midHash < hash) {
       low = mid + 1;
     } else {
       high = mid - 1;
